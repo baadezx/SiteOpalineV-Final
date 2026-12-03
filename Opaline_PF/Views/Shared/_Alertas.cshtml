@@ -1,0 +1,24 @@
+@{
+    var tipos = new (string Chave, string Css, string Icone)[]
+    {
+        ("Sucesso", "op-alert--ok", "fa-circle-check"),
+        ("Erro", "op-alert--err", "fa-circle-exclamation"),
+        ("Aviso", "op-alert--warn", "fa-triangle-exclamation")
+    };
+    var mensagens = tipos
+        .Select(t => (Tipo: t, Texto: TempData[t.Chave] as string))
+        .Where(x => !string.IsNullOrWhiteSpace(x.Texto))
+        .ToList();
+}
+@if (mensagens.Count > 0)
+{
+    <div class="op-alerts">
+        @foreach (var m in mensagens)
+        {
+            <div class="op-alert @m.Tipo.Css" role="@(m.Tipo.Chave == "Erro" ? "alert" : "status")">
+                <i class="fa-solid @m.Tipo.Icone" aria-hidden="true"></i>
+                <span>@m.Texto</span>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,114 @@
+@inject Opaline_PF.Services.CartService Cart
+@{
+    var qtdSacola = Cart.Count;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Opaline beauty &amp; care — perfumes, maquiagem e cuidados para o seu ritual de beleza." />
+    <title>@ViewData["Title"] | Opaline</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <a class="op-skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="op-topbar">
+        <span><i class="fa-solid fa-truck-fast"></i>Entrega estimada em até 7 dias</span>
+        <span class="d-none d-md-inline"><i class="fa-solid fa-credit-card"></i>Pix, crédito e débito</span>
+    </div>
+
+    <header class="op-header">
+        <nav class="navbar navbar-expand-lg op-nav" aria-label="Principal">
+            <div class="op-container op-nav__inner">
+                <button class="navbar-toggler op-nav__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#opNav" aria-controls="opNav" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a class="op-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Opaline — página inicial">
+                    <img src="~/Logo2.png" alt="Opaline beauty &amp; care" width="64" height="64" />
+                </a>
+                <div class="op-actions">
+                    <partial name="_LoginPartial" />
+                    <a class="op-action" asp-area="" asp-controller="Carrinho" asp-action="Index" aria-label="Sacola de compras, @qtdSacola item(ns)">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="op-action__label">Sacola</span>
+                        @if (qtdSacola > 0)
+                        {
+                            <span class="op-badge-count">@qtdSacola</span>
+                        }
+                    </a>
+                </div>
+                <div class="collapse navbar-collapse" id="opNav">
+                    <ul class="navbar-nav op-links">
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Perfumes">Perfumaria</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Make">Make</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Kits">Kits</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Sobre">Sobre Nós</a></li>
+                    </ul>
+                    <form class="op-search" asp-area="" asp-controller="Catalogo" asp-action="Index" method="get" role="search">
+                        <input type="search" name="q" placeholder="Digite o que procura aqui..." aria-label="Pesquisar produtos" maxlength="60" />
+                        <button type="submit" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <partial name="_Alertas" />
+
+    <main id="conteudo" class="op-main">
+        @RenderBody()
+    </main>
+
+    <footer class="op-footer">
+        <div class="op-container">
+            <div class="op-footer__grid">
+                <div>
+                    <h3>Departamentos</h3>
+                    <ul>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index"><i class="fa-regular fa-bookmark"></i>Loja</a></li>
+                        <li><a asp-area="" asp-controller="Institucional" asp-action="Privacidade"><i class="fa-solid fa-user-lock"></i>Política de Privacidade</a></li>
+                        <li><a asp-area="" asp-controller="Institucional" asp-action="Trocas"><i class="fa-solid fa-left-right"></i>Trocas &amp; Devoluções</a></li>
+                        <li><a asp-area="" asp-controller="Institucional" asp-action="Termos"><i class="fa-solid fa-file-contract"></i>Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="op-footer__pay">
+                    <h3>Métodos de Pagamento</h3>
+                    <img src="~/pag-icons.jpg" alt="Visa, Mastercard, Maestro, Elo, Alelo, American Express, Banco do Brasil, Hipercard, Diners Club e Pix" loading="lazy" />
+                </div>
+                <div>
+                    <h3>Entre em contato</h3>
+                    <ul>
+                        <li><a href="~/sim/whatsapp_iniciar_conversa_5514994691945.html" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>+55 (14) 99469-1945</a></li>
+                        <li><a href="~/sim/instagram_opaline_store.html" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>opaline.store</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Navegação Rápida</h3>
+                    <ul>
+                        <li><a href="#conteudo"><i class="fa-solid fa-arrow-up-long"></i>Voltar ao topo</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Sobre"><i class="fa-regular fa-circle-question"></i>Sobre Nós</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Perfumes"><i class="fa-solid fa-spray-can-sparkles"></i>Perfumaria</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Make"><i class="fa-solid fa-paintbrush"></i>Make</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Kits"><i class="fa-solid fa-gifts"></i>Kits</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="op-footer__bottom">© @DateTime.Now.Year Opaline beauty &amp; care. Todos os direitos reservados.</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

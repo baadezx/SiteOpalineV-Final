@@ -1,0 +1,88 @@
+@model CatalogoViewModel
+@{
+    var titulo = !string.IsNullOrWhiteSpace(Model.Q) ? $"Resultados para “{Model.Q}”" : Model.NomeCategoria ?? "Todos os produtos";
+    ViewData["Title"] = titulo;
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em"><a asp-controller="Home" asp-action="Index">Início</a> / Catálogo</nav>
+        <h1>@titulo</h1>
+    </div>
+
+    <form class="op-toolbar" asp-controller="Catalogo" asp-action="Index" method="get" role="search">
+        <div>
+            <label for="q">Buscar</label>
+            <input id="q" class="op-input" type="search" name="q" value="@Model.Q" placeholder="Nome ou descrição" maxlength="60" />
+        </div>
+        <div>
+            <label for="categoria">Categoria</label>
+            <select id="categoria" class="op-select" name="categoria" data-autosubmit>
+                <option value="">Todas</option>
+                @foreach (var categoria in Model.Categorias.OrderBy(c => c.Nome))
+                {
+                    <option value="@categoria.Id" selected="@(Model.CategoriaId == categoria.Id)">@categoria.Nome</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="ordem">Ordenar por</label>
+            <select id="ordem" class="op-select" name="ordem" data-autosubmit>
+                <option value="nome" selected="@(Model.Ordem == "nome")">Nome (A–Z)</option>
+                <option value="populares" selected="@(Model.Ordem == "populares")">Mais vendidos</option>
+                <option value="novidades" selected="@(Model.Ordem == "novidades")">Novidades</option>
+                <option value="menor-preco" selected="@(Model.Ordem == "menor-preco")">Menor preço</option>
+                <option value="maior-preco" selected="@(Model.Ordem == "maior-preco")">Maior preço</option>
+            </select>
+        </div>
+        <button type="submit" class="op-btn">Filtrar</button>
+    </form>
+
+    @if (Model.ErroApi != null)
+    {
+        <partial name="_ErroApi" model="Model.ErroApi" />
+    }
+    else if (Model.Produtos.Count == 0)
+    {
+        <div class="op-empty">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h2>Nenhum produto encontrado</h2>
+            <p>Tente outro termo de busca ou remova os filtros.</p>
+            <a class="op-btn" asp-controller="Catalogo" asp-action="Index">Ver todos os produtos</a>
+        </div>
+    }
+    else
+    {
+        <p class="op-count">@Model.Total produto(s)</p>
+        <div class="op-grid">
+            @foreach (var produto in Model.Produtos)
+            {
+                <partial name="_ProdutoCard" model="produto" />
+            }
+        </div>
+
+        @if (Model.TotalPaginas > 1)
+        {
+            <nav class="op-pagination" aria-label="Paginação">
+                @if (Model.Pagina > 1)
+                {
+                    <a asp-controller="Catalogo" asp-action="Index" asp-route-q="@Model.Q" asp-route-categoria="@Model.CategoriaId" asp-route-ordem="@Model.Ordem" asp-route-pagina="@(Model.Pagina - 1)" aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></a>
+                }
+                @for (var i = 1; i <= Model.TotalPaginas; i++)
+                {
+                    if (i == Model.Pagina)
+                    {
+                        <span class="is-current" aria-current="page">@i</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Catalogo" asp-action="Index" asp-route-q="@Model.Q" asp-route-categoria="@Model.CategoriaId" asp-route-ordem="@Model.Ordem" asp-route-pagina="@i">@i</a>
+                    }
+                }
+                @if (Model.Pagina < Model.TotalPaginas)
+                {
+                    <a asp-controller="Catalogo" asp-action="Index" asp-route-q="@Model.Q" asp-route-categoria="@Model.CategoriaId" asp-route-ordem="@Model.Ordem" asp-route-pagina="@(Model.Pagina + 1)" aria-label="Próxima página"><i class="fa-solid fa-chevron-right"></i></a>
+                }
+            </nav>
+        }
+    }
+</div>

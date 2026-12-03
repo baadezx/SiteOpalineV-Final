@@ -1,0 +1,43 @@
+@model List<PedidoDto>
+@{
+    ViewData["Title"] = "Meus pedidos";
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em"><a asp-controller="Conta" asp-action="Index">Minha conta</a> / Pedidos</nav>
+        <h1>Meus pedidos</h1>
+    </div>
+
+    @if (ViewData["ErroApi"] is string erro)
+    {
+        <div class="op-alert op-alert--warn" role="status"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="op-empty">
+            <i class="fa-solid fa-box-open"></i>
+            <h2>Nenhum pedido por aqui</h2>
+            <p>Quando você finalizar uma compra, ela aparece nesta lista.</p>
+            <a class="op-btn" asp-controller="Catalogo" asp-action="Index">Ver produtos</a>
+        </div>
+    }
+    else
+    {
+        foreach (var pedido in Model)
+        {
+            <article class="op-order">
+                <div>
+                    <h3>Pedido de @pedido.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")</h3>
+                    <p>@pedido.Itens.Sum(i => i.Quantidade) item(ns): @string.Join(", ", pedido.Itens.Select(i => i.NomeProduto).Take(3))@(pedido.Itens.Count > 3 ? "…" : "")</p>
+                    <p>Pagamento: @pedido.MetodoPagamento</p>
+                </div>
+                <div>
+                    <span class="op-status @pedido.StatusCss">@pedido.StatusTexto</span>
+                    <p style="margin-top:.35rem"><strong>@pedido.ValorTotal.ToString("C")</strong></p>
+                </div>
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Conta" asp-action="Pedido" asp-route-id="@pedido.Id">Detalhes</a>
+            </article>
+        }
+    }
+</div>

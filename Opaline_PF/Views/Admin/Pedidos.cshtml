@@ -1,0 +1,31 @@
+@model List<PedidoDto>
+@{ ViewData["Title"] = "Pedidos (admin)"; }
+<div class="op-container op-page">
+    <div class="op-page__head"><nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / Pedidos</nav><h1>Pedidos</h1></div>
+    @if (ViewData["ErroApi"] is string erro) { <div class="op-alert op-alert--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div> }
+    <div class="op-tablewrap"><table class="op-table">
+        <thead><tr><th>Data</th><th>Itens</th><th>Entrega</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@string.Join(", ", p.Itens.Select(i => $"{i.Quantidade}× {i.NomeProduto}"))</td>
+                <td>@p.Endereco.Linha1<br /><small>@p.Endereco.Linha2</small></td>
+                <td>@p.ValorTotal.ToString("C")</td>
+                <td><span class="op-status @p.StatusCss">@p.StatusTexto</span></td>
+                <td class="op-table__actions">
+                    @if (p.Status == "Pendente")
+                    {
+                        <form asp-action="PedidoStatus" method="post" data-once><input type="hidden" name="id" value="@p.Id" /><input type="hidden" name="status" value="Enviado" /><button class="op-btn op-btn--ghost op-btn--sm">Marcar enviado</button></form>
+                    }
+                    else if (p.Status == "Enviado")
+                    {
+                        <form asp-action="PedidoStatus" method="post" data-once><input type="hidden" name="id" value="@p.Id" /><input type="hidden" name="status" value="Entregue" /><button class="op-btn op-btn--ghost op-btn--sm">Marcar entregue</button></form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+</div>

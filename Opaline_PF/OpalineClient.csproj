@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>aspnet-Opaline_PF-0ac255cc-2b4b-4bf9-9d4e-d0cd4141d921</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- O Client não acessa banco nem Identity: toda a regra de negócio e persistência está na OpalineAPI. -->
+  <ItemGroup>
+    <PackageReference Include="FontAwesome" Version="4.7.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+@model FreteForm
+@{
+    var editando = Model.Id.HasValue;
+    ViewData["Title"] = editando ? "Editar opção de frete" : "Nova opção de frete";
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-page__head"><nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / <a asp-action="Frete">Frete</a> / @ViewData["Title"]</nav><h1>@ViewData["Title"]</h1></div>
+    <form class="op-box" method="post" asp-action="@(editando ? "FreteEditar" : "FreteNovo")" asp-route-id="@Model.Id" data-once novalidate>
+        <div asp-validation-summary="ModelOnly" class="op-alert op-alert--err" role="alert"></div>
+        <div class="op-field"><label asp-for="Nome"></label><input asp-for="Nome" class="op-input" placeholder="Ex.: Entrega padrão" /><span asp-validation-for="Nome" class="op-field__err"></span></div>
+        <div class="op-form-grid">
+            <div class="op-field op-col-2"><label asp-for="Codigo"></label><input asp-for="Codigo" class="op-input" placeholder="ex.: padrao" /><span asp-validation-for="Codigo" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="Valor">Valor (R$)</label><input asp-for="Valor" type="text" inputmode="decimal" class="op-input" /><span asp-validation-for="Valor" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="PrazoDias"></label><input asp-for="PrazoDias" type="text" inputmode="numeric" class="op-input" /><span asp-validation-for="PrazoDias" class="op-field__err"></span></div>
+        </div>
+        <label class="op-radio"><input type="checkbox" asp-for="Ativo" /><span>Ativa (aparece no checkout)</span></label>
+        <div class="op-hero__cta" style="justify-content:flex-start"><button type="submit" class="op-btn">Salvar</button><a class="op-btn op-btn--ghost" asp-action="Frete">Cancelar</a></div>
+    </form>
+</div>

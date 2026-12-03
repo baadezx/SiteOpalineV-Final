@@ -1,0 +1,91 @@
+@model CarrinhoViewModel
+@{
+    ViewData["Title"] = "Sua sacola";
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em"><a asp-controller="Home" asp-action="Index">Início</a> / Sacola</nav>
+        <h1>Sua sacola</h1>
+    </div>
+
+    @if (Model.ErroApi != null)
+    {
+        <partial name="_ErroApi" model="Model.ErroApi" />
+    }
+    else if (Model.Itens.Count == 0)
+    {
+        <div class="op-empty">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <h2>Sua sacola está vazia</h2>
+            <p>Que tal conhecer os produtos da Opaline?</p>
+            <a class="op-btn" asp-controller="Catalogo" asp-action="Index">Ver produtos</a>
+        </div>
+    }
+    else
+    {
+        <div class="op-cart">
+            <div>
+                @foreach (var item in Model.Itens)
+                {
+                    var produto = item.Produto;
+                    <div class="op-line">
+                        <a class="op-line__thumb" asp-controller="Catalogo" asp-action="Detalhes" asp-route-id="@produto.Id" aria-label="Ver @produto.Nome">
+                            <partial name="_ProdutoImagem" model="(produto, true, true)" />
+                        </a>
+                        <div class="op-line__info">
+                            <h3><a asp-controller="Catalogo" asp-action="Detalhes" asp-route-id="@produto.Id">@produto.Nome</a></h3>
+                            <p>@produto.PrecoFinal.ToString("C") cada</p>
+                            @if (item.Aviso != null)
+                            {
+                                <p class="op-line__warn"><i class="fa-solid fa-circle-exclamation"></i> @item.Aviso</p>
+                            }
+                        </div>
+                        <div class="op-line__qty">
+                            <form asp-controller="Carrinho" asp-action="Atualizar" method="post">
+                                <input type="hidden" name="produtoId" value="@produto.Id" />
+                                <div class="op-qty op-qty--sm" data-qty>
+                                    <button type="button" data-qty-step="-1" aria-label="Diminuir quantidade de @produto.Nome">−</button>
+                                    <input type="number" name="quantidade" value="@item.Quantidade" min="1" max="@Math.Max(produto.QuantidadeMaxima, 1)" inputmode="numeric" aria-label="Quantidade de @produto.Nome" data-autosubmit />
+                                    <button type="button" data-qty-step="1" aria-label="Aumentar quantidade de @produto.Nome">+</button>
+                                </div>
+                            </form>
+                            <form asp-controller="Carrinho" asp-action="Remover" method="post">
+                                <input type="hidden" name="produtoId" value="@produto.Id" />
+                                <button type="submit" class="op-link op-link--danger">Remover</button>
+                            </form>
+                        </div>
+                        <div class="op-line__total">@item.Subtotal.ToString("C")</div>
+                    </div>
+                }
+                <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.25rem">
+                    <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Catalogo" asp-action="Index"><i class="fa-solid fa-arrow-left-long"></i> Continuar comprando</a>
+                    <form asp-controller="Carrinho" asp-action="Limpar" method="post">
+                        <button type="submit" class="op-link op-link--danger">Esvaziar sacola</button>
+                    </form>
+                </div>
+            </div>
+
+            <aside class="op-summary" aria-labelledby="resumo-titulo">
+                <h2 id="resumo-titulo">Resumo</h2>
+                <div class="op-summary__row"><span>Subtotal (@Model.TotalUnidades item(ns))</span><span>@Model.Total.ToString("C")</span></div>
+                <div class="op-summary__row"><span>Entrega</span><span>Em até 7 dias</span></div>
+                <div class="op-summary__row op-summary__row--total"><span>Total</span><span>@Model.Total.ToString("C")</span></div>
+                <div class="op-summary__actions">
+                    @if (Model.PodeFinalizar)
+                    {
+                        <a class="op-btn op-btn--block" asp-controller="Checkout" asp-action="Index">Finalizar compra</a>
+                    }
+                    else
+                    {
+                        <button type="button" class="op-btn op-btn--block" disabled>Finalizar compra</button>
+                        <small>Ajuste os itens com aviso para continuar.</small>
+                    }
+                </div>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <small>Você poderá entrar ou criar sua conta na próxima etapa.</small>
+                }
+            </aside>
+        </div>
+    }
+</div>

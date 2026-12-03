@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Novo Perfil",
+    "Projects": [
+      {
+        "Path": "OpalineAPI\\OpalineAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Opaline_PF\\OpalineClient.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

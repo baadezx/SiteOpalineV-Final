@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Imagem do produto indisponível">
+  <rect width="400" height="400" fill="#f8eefd"/>
+  <g fill="none" stroke="#bb64e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <rect x="130" y="140" width="140" height="130" rx="12"/>
+    <circle cx="172" cy="188" r="14"/>
+    <path d="M136 258l48-44 36 30 28-22 22 18"/>
+  </g>
+  <text x="200" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#6f6377">Imagem indisponível</text>
+</svg>

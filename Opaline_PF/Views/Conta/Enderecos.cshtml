@@ -1,0 +1,46 @@
+@model EnderecosViewModel
+@{
+    ViewData["Title"] = "Meus endereços";
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em"><a asp-controller="Conta" asp-action="Index">Minha conta</a> / Endereços</nav>
+        <h1>Meus endereços</h1>
+    </div>
+
+    @if (ViewData["ErroApi"] is string erro)
+    {
+        <div class="op-alert op-alert--warn" role="status"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div>
+    }
+
+    @if (Model.Enderecos.Count == 0)
+    {
+        <div class="op-empty">
+            <i class="fa-solid fa-location-dot"></i>
+            <h2>Nenhum endereço cadastrado</h2>
+            <p>Cadastre um endereço para usar no checkout.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var e in Model.Enderecos)
+        {
+            <div class="op-addr">
+                <span>
+                    <h3>@e.Identificacao</h3>
+                    <p>@e.Linha1</p>
+                    <p>@e.Linha2</p>
+                </span>
+                <span class="op-addr__actions">
+                    <a class="op-btn op-btn--ghost op-btn--sm" asp-action="EnderecoEditar" asp-route-id="@e.Id">Editar</a>
+                    <form asp-action="EnderecoRemover" asp-route-id="@e.Id" method="post" data-once onsubmit="return confirm('Remover este endereço? Pedidos já feitos não são afetados.');">
+                        <button type="submit" class="op-btn op-btn--ghost op-btn--sm" style="color:var(--op-err);border-color:var(--op-err)">Remover</button>
+                    </form>
+                </span>
+            </div>
+        }
+    }
+    <div class="op-hero__cta" style="justify-content:flex-start">
+        <a class="op-btn" asp-action="EnderecoNovo"><i class="fa-solid fa-plus"></i> Novo endereço</a>
+    </div>
+</div>

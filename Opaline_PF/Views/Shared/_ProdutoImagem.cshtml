@@ -1,0 +1,12 @@
+@* Imagem do produto: usa ImagemUrl da API; sem URL (ou se falhar ao carregar) mostra o placeholder neutro. *@
+@using Microsoft.Extensions.Options
+@inject IOptions<ApiSettings> Api
+@model (ProdutoDto Produto, bool Decorativa, bool Lazy)
+@{
+    var semImagem = Url.Content("~/produto-sem-imagem.svg");
+    var url = Model.Produto.ImagemUrl;
+    var src = string.IsNullOrWhiteSpace(url) ? semImagem
+            : url.StartsWith("/uploads/") ? Api.Value.BaseUrl.TrimEnd('/') + url
+            : url;
+}
+<img src="@src" alt="@(Model.Decorativa ? "" : Model.Produto.Nome)" loading="@(Model.Lazy ? "lazy" : "eager")" onerror="this.onerror=null;this.src='@semImagem';" />

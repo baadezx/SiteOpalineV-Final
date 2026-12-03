@@ -1,0 +1,24 @@
+@model PedidoDto
+@{
+    ViewData["Title"] = "Detalhes do pedido";
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em">
+            <a asp-controller="Conta" asp-action="Index">Minha conta</a> / <a asp-controller="Conta" asp-action="Pedidos">Pedidos</a> / Detalhes
+        </nav>
+        <h1>Detalhes do pedido</h1>
+    </div>
+
+    <partial name="_PedidoResumo" model="Model" />
+
+    <div class="op-hero__cta" style="justify-content:flex-start">
+        <a class="op-btn op-btn--ghost" asp-controller="Conta" asp-action="Pedidos"><i class="fa-solid fa-arrow-left-long"></i> Voltar aos pedidos</a>
+        @if (Model.PodeCancelar)
+        {
+            <form asp-controller="Conta" asp-action="Cancelar" asp-route-id="@Model.Id" method="post" data-once onsubmit="return confirm('Cancelar este pedido?');">
+                <button type="submit" class="op-btn op-btn--ghost" style="color:var(--op-err);border-color:var(--op-err)">Cancelar pedido</button>
+            </form>
+        }
+    </div>
+</div>

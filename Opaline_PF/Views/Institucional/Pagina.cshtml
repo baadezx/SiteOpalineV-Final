@@ -1,0 +1,54 @@
+@model PaginaInstitucional
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <p class="op-eyebrow">Institucional</p>
+        <h1>@Model.Titulo</h1>
+        <p class="op-lead" style="margin:.25rem 0 0">@Model.Resumo</p>
+    </div>
+    <div class="op-prose">
+        @if (ConteudoInstitucional.ExibirAvisoRascunho)
+        {
+            <div class="op-draft" role="note">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>Texto em rascunho.</strong> Este documento é um modelo-base, não é parecer jurídico e deve ser revisado pela loja antes da publicação definitiva.
+                    Os trechos marcados com <em>@ConteudoInstitucional.Pendente</em> dependem de definição da Opaline.
+                </div>
+            </div>
+        }
+        <p class="op-note">Última revisão: @Model.UltimaRevisao</p>
+
+        @foreach (var secao in Model.Secoes)
+        {
+            <h2>@secao.Titulo</h2>
+            foreach (var p in secao.Paragrafos)
+            {
+                <p>@p</p>
+            }
+            if (secao.Itens is { Length: > 0 })
+            {
+                <ul>
+                    @foreach (var item in secao.Itens)
+                    {
+                        <li>@item</li>
+                    }
+                </ul>
+            }
+        }
+
+        <h2>Contato</h2>
+        <p>
+            <a href="~/sim/whatsapp_iniciar_conversa_5514994691945.html" target="_blank" rel="noopener">WhatsApp</a> ·
+            <a href="~/sim/instagram_opaline_store.html" target="_blank" rel="noopener">Instagram</a>
+        </p>
+        <p class="op-note">
+            Documentos relacionados:
+            <a asp-controller="Institucional" asp-action="Privacidade">Privacidade</a> ·
+            <a asp-controller="Institucional" asp-action="Trocas">Trocas &amp; Devoluções</a> ·
+            <a asp-controller="Institucional" asp-action="Termos">Termos de Uso</a>
+        </p>
+    </div>
+</div>

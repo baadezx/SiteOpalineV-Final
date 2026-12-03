@@ -1,0 +1,7 @@
+@model string
+<div class="op-empty" role="alert">
+    <i class="fa-solid fa-plug-circle-exclamation"></i>
+    <h2>Não conseguimos carregar agora</h2>
+    <p>@Model</p>
+    <a class="op-btn" href="@(Context.Request.Path.Value + Context.Request.QueryString.Value)">Tentar novamente</a>
+</div>

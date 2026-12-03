@@ -1,0 +1,31 @@
+@model ContaViewModel
+@{
+    ViewData["Title"] = "Minha conta";
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <p class="op-eyebrow">Minha conta</p>
+        <h1>Olá@(string.IsNullOrWhiteSpace(Model.Nome) ? "" : ", " + Model.Nome.Split(' ')[0])!</h1>
+        <p class="op-lead" style="margin:.25rem 0 0">@Model.Email</p>
+    </div>
+    <div class="op-account">
+        <a class="op-tile" asp-controller="Conta" asp-action="Pedidos">
+            <i class="fa-solid fa-box-open"></i>
+            <h2>Meus pedidos</h2>
+            <p>@(Model.TotalPedidos == 0 ? "Você ainda não fez pedidos." : $"{Model.TotalPedidos} pedido(s) realizado(s).")</p>
+        </a>
+        <a class="op-tile" asp-controller="Conta" asp-action="Enderecos">
+            <i class="fa-solid fa-location-dot"></i>
+            <h2>Meus endereços</h2>
+            <p>@(Model.TotalEnderecos == 0 ? "Cadastre um endereço de entrega." : $"{Model.TotalEnderecos} endereço(s) cadastrado(s).")</p>
+        </a>
+        <div class="op-tile">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <h2>Sair</h2>
+            <p>Encerra a sessão e invalida o acesso neste dispositivo.</p>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="op-btn op-btn--ghost op-btn--sm" style="margin-top:.5rem">Sair da conta</button>
+            </form>
+        </div>
+    </div>
+</div>

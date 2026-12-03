@@ -1,0 +1,47 @@
+@model ProdutoDto
+@{
+    var retorno = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+<article class="op-card">
+    <a class="op-card__media" asp-area="" asp-controller="Catalogo" asp-action="Detalhes" asp-route-id="@Model.Id" aria-label="Ver @Model.Nome">
+        <partial name="_ProdutoImagem" model="(Model, false, true)" />
+        @if (!Model.Disponivel)
+        {
+            <span class="op-badge op-badge--off">Esgotado</span>
+        }
+        else if (Model.TemPromocao)
+        {
+            <span class="op-badge">-@Model.PercentualDesconto%</span>
+        }
+    </a>
+    <div class="op-card__body">
+        @if (Model.Categoria != null)
+        {
+            <p class="op-card__cat">@Model.Categoria.Nome</p>
+        }
+        <h3 class="op-card__title"><a asp-area="" asp-controller="Catalogo" asp-action="Detalhes" asp-route-id="@Model.Id">@Model.Nome</a></h3>
+        <p class="op-card__desc">@Model.Descricao</p>
+        <div class="op-price">
+            @if (Model.TemPromocao)
+            {
+                <span class="op-price__old">@Model.Preco.ToString("C")</span>
+            }
+            <span class="op-price__now">@Model.PrecoFinal.ToString("C")</span>
+        </div>
+        <div class="op-card__actions">
+            @if (Model.Disponivel)
+            {
+                <form asp-area="" asp-controller="Carrinho" asp-action="Adicionar" method="post">
+                    <input type="hidden" name="produtoId" value="@Model.Id" />
+                    <input type="hidden" name="quantidade" value="1" />
+                    <input type="hidden" name="returnUrl" value="@retorno" />
+                    <button type="submit" class="op-btn op-btn--block op-btn--sm"><i class="fa-solid fa-bag-shopping"></i> Adicionar à sacola</button>
+                </form>
+            }
+            else
+            {
+                <button type="button" class="op-btn op-btn--block op-btn--sm" disabled>Indisponível</button>
+            }
+        </div>
+    </div>
+</article>

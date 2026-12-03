@@ -1,0 +1,144 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Perfumes, maquiagem e cuidados";
+}
+
+<section class="op-hero" aria-labelledby="hero-titulo">
+    <div class="op-hero__text">
+        <p class="op-eyebrow">opaline · beauty &amp; care</p>
+        <h1 id="hero-titulo" class="op-hero__title">O brilho que já é seu.</h1>
+        <p class="op-lead">Perfumes, maquiagem e cuidados selecionados para o seu ritual de beleza.</p>
+        <div class="op-hero__cta">
+            <a class="op-btn" asp-controller="Catalogo" asp-action="Index">Ver produtos</a>
+            <a class="op-btn op-btn--ghost" asp-controller="Home" asp-action="Sobre">Conheça a Opaline</a>
+        </div>
+    </div>
+    <div class="op-hero__strip">
+        <a asp-controller="Home" asp-action="Make" aria-label="Maquiagem — o toque final"><img src="~/insta-sim-img1.jpg" alt="Blush compacto roxo da Opaline ao lado de um pincel. O toque final." /></a>
+        <a asp-controller="Home" asp-action="Make" aria-label="Maquiagem — sua pele, aperfeiçoada"><img src="~/insta-sim-img2.jpg" alt="Corretivo líquido Opaline sobre mármore com flores secas. Sua pele, aperfeiçoada." /></a>
+        <a asp-controller="Home" asp-action="Make" aria-label="Maquiagem — a base perfeita"><img src="~/insta-sim-img3.jpg" alt="Base Opaline em bisnaga roxa com flores secas ao fundo. A base perfeita." /></a>
+    </div>
+</section>
+
+<section class="op-benefits" aria-label="Vantagens">
+    <div class="op-container op-benefits__grid">
+        <div class="op-benefit"><i class="fa-solid fa-truck-fast"></i><div><strong>Prazo e frete no checkout</strong><span>Escolha seu endereço e a opção de entrega</span></div></div>
+        <div class="op-benefit"><i class="fa-solid fa-credit-card"></i><div><strong>Pix, crédito e débito</strong><span>Escolha como pagar no checkout</span></div></div>
+        <div class="op-benefit"><i class="fa-brands fa-whatsapp"></i><div><strong>Atendimento no WhatsApp</strong><span>Tire dúvidas antes de comprar</span></div></div>
+    </div>
+</section>
+
+@if (Model.ErroApi != null)
+{
+    <section class="op-section"><div class="op-container"><partial name="_ErroApi" model="Model.ErroApi" /></div></section>
+}
+
+@if (Model.Categorias.Count > 0)
+{
+    <section class="op-section" aria-labelledby="cats-titulo">
+        <div class="op-container">
+            <div class="op-section__head"><div><p class="op-eyebrow">Explore</p><h2 id="cats-titulo" class="op-title">Compre por categoria</h2></div></div>
+            <div class="op-cats">
+                @foreach (var categoria in Model.Categorias.OrderBy(c => c.Nome))
+                {
+                    <a class="op-cat" asp-controller="Catalogo" asp-action="Index" asp-route-categoria="@categoria.Id">
+                        <h3>@categoria.Nome</h3>
+                        <p>@categoria.Descricao</p>
+                        <span class="op-cat__go">Ver produtos <i class="fa-solid fa-arrow-right-long"></i></span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Novidades.Count > 0)
+{
+    <section class="op-section" aria-labelledby="novidades-titulo">
+        <div class="op-container">
+            <div class="op-section__head">
+                <div><p class="op-eyebrow">Acabou de chegar</p><h2 id="novidades-titulo" class="op-title">Novidades</h2></div>
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Catalogo" asp-action="Index" asp-route-ordem="novidades">Ver todas</a>
+            </div>
+            <div class="op-grid">
+                @foreach (var produto in Model.Novidades)
+                {
+                    <partial name="_ProdutoCard" model="produto" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Vitrine.Count > 0)
+{
+    <section class="op-section op-section--tint" aria-labelledby="vitrine-titulo">
+        <div class="op-container">
+            <div class="op-section__head">
+                <div><p class="op-eyebrow">Vitrine</p><h2 id="vitrine-titulo" class="op-title">Nossos produtos</h2></div>
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Catalogo" asp-action="Index">Ver todos</a>
+            </div>
+            <div class="op-grid">
+                @foreach (var produto in Model.Vitrine)
+                {
+                    <partial name="_ProdutoCard" model="produto" />
+                }
+            </div>
+        </div>
+    </section>
+}
+else if (Model.ErroApi == null)
+{
+    <section class="op-section">
+        <div class="op-container">
+            <div class="op-empty"><i class="fa-regular fa-gem"></i><h2>Novidades chegando</h2><p>Estamos preparando nossa vitrine. Volte em breve!</p></div>
+        </div>
+    </section>
+}
+
+@if (Model.MaisVendidos.Count > 0)
+{
+    <section class="op-section" aria-labelledby="vendidos-titulo">
+        <div class="op-container">
+            <div class="op-section__head">
+                <div><p class="op-eyebrow">Queridinhos</p><h2 id="vendidos-titulo" class="op-title">Mais vendidos</h2></div>
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Catalogo" asp-action="Index" asp-route-ordem="populares">Ver ranking</a>
+            </div>
+            <div class="op-grid">
+                @foreach (var produto in Model.MaisVendidos)
+                {
+                    <partial name="_ProdutoCard" model="produto" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="op-section" aria-label="Destaques">
+    <div class="op-container op-promos">
+        <div class="op-promo op-promo--purple">
+            <p class="op-eyebrow" style="color:#fff">Perfumaria</p>
+            <h3>Fragrâncias para cada momento</h3>
+            <p>Encontre o perfume que combina com a sua história.</p>
+            <a class="op-btn op-btn--light" asp-controller="Home" asp-action="Perfumes">Explorar perfumes</a>
+        </div>
+        <div class="op-promo op-promo--lilac">
+            <p class="op-eyebrow">Make</p>
+            <h3>Maquiagem com acabamento de verdade</h3>
+            <p>Base, corretivo, blush e muito mais para realçar sua beleza.</p>
+            <a class="op-btn" asp-controller="Home" asp-action="Make">Explorar make</a>
+        </div>
+    </div>
+</section>
+
+<section class="op-section op-section--tint" aria-labelledby="sobre-titulo">
+    <div class="op-container op-about">
+        <div>
+            <p class="op-eyebrow">Sobre a Opaline</p>
+            <h2 id="sobre-titulo" class="op-title">Beleza com cuidado, do começo ao fim.</h2>
+            <p>A Opaline é uma loja de perfumaria e beleza criada para quem gosta de se cuidar com delicadeza e sofisticação. Reunimos perfumes, maquiagem e kits em um só lugar, com atendimento próximo e uma experiência de compra simples.</p>
+            <a class="op-btn op-btn--ghost" asp-controller="Home" asp-action="Sobre">Conheça nossa história</a>
+        </div>
+        <img class="op-about__logo" src="~/Logo4.png" alt="Logotipo Opaline beauty &amp; care" loading="lazy" />
+    </div>
+</section>

@@ -1,0 +1,41 @@
+@model ProdutoForm
+@{
+    var editando = Model.Id.HasValue;
+    ViewData["Title"] = editando ? "Editar produto" : "Novo produto";
+    var previa = new ProdutoDto { Nome = Model.Nome, ImagemUrl = Model.ImagemUrl };
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / <a asp-action="Produtos">Produtos</a> / @ViewData["Title"]</nav>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+    <form class="op-box" method="post" asp-action="@(editando ? "ProdutoEditar" : "ProdutoNovo")" asp-route-id="@Model.Id" enctype="multipart/form-data" data-once novalidate>
+        <div asp-validation-summary="ModelOnly" class="op-alert op-alert--err" role="alert"></div>
+        <div class="op-field"><label asp-for="Nome"></label><input asp-for="Nome" class="op-input" maxlength="50" /><span asp-validation-for="Nome" class="op-field__err"></span></div>
+        <div class="op-field"><label asp-for="Descricao">Descrição</label><input asp-for="Descricao" class="op-input" maxlength="100" /><span asp-validation-for="Descricao" class="op-field__err"></span></div>
+        <div class="op-field">
+            <label asp-for="CategoriaId">Categoria</label>
+            <select asp-for="CategoriaId" asp-items="@((List<SelectListItem>)ViewBag.Categorias)" class="op-select"><option value="">Selecione…</option></select>
+            <span asp-validation-for="CategoriaId" class="op-field__err"></span>
+        </div>
+        <div class="op-form-grid">
+            <div class="op-field op-col-2"><label asp-for="Preco">Preço (R$)</label><input asp-for="Preco" type="text" inputmode="decimal" class="op-input" /><span asp-validation-for="Preco" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="PrecoPromocional"></label><input asp-for="PrecoPromocional" type="text" inputmode="decimal" class="op-input" placeholder="vazio = sem promoção" /><span asp-validation-for="PrecoPromocional" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="Estoque">Estoque</label><input asp-for="Estoque" type="text" inputmode="numeric" class="op-input" placeholder="vazio = ilimitado" /><span asp-validation-for="Estoque" class="op-field__err"></span></div>
+        </div>
+        <div class="op-field">
+            <label for="imagem">Imagem do produto</label>
+            @if (!string.IsNullOrWhiteSpace(Model.ImagemUrl))
+            {
+                <div class="op-preview"><partial name="_ProdutoImagem" model="(previa, false, false)" /></div>
+            }
+            <input id="imagem" name="imagem" type="file" class="op-input" accept="image/jpeg,image/png,image/webp,image/gif" style="height:auto;padding:.5rem" />
+            <small class="op-note">Escolha um arquivo do seu computador (JPG, PNG, WEBP ou GIF, até 5 MB). Se escolher um, ele substitui a imagem atual.</small>
+        </div>
+        <div class="op-field"><label asp-for="ImagemUrl">Ou use um link de imagem</label><input asp-for="ImagemUrl" class="op-input" placeholder="https://… (apague para remover a imagem)" /><span asp-validation-for="ImagemUrl" class="op-field__err"></span></div>
+        <div class="op-hero__cta" style="justify-content:flex-start">
+            <button type="submit" class="op-btn">Salvar</button>
+            <a class="op-btn op-btn--ghost" asp-action="Produtos">Cancelar</a>
+        </div>
+    </form>
+</div>

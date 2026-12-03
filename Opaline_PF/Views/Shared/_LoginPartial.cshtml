@@ -1,0 +1,36 @@
+@{
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var nome = User.FindFirst("nome")?.Value ?? User.Identity?.Name ?? string.Empty;
+    var apelido = nome.Contains('@') ? nome.Substring(0, nome.IndexOf('@')) : nome.Split(' ')[0];
+}
+@if (autenticado)
+{
+    <div class="dropdown">
+        <button class="op-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu da conta">
+            <i class="fa-regular fa-user"></i>
+            <span class="op-action__label">@apelido</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end op-menu">
+            <li><a class="dropdown-item" asp-area="" asp-controller="Conta" asp-action="Index">Minha conta</a></li>
+            <li><a class="dropdown-item" asp-area="" asp-controller="Conta" asp-action="Pedidos">Meus pedidos</a></li>
+            <li><a class="dropdown-item" asp-area="" asp-controller="Conta" asp-action="Enderecos">Meus endereços</a></li>
+            @if (User.IsInRole("Admin"))
+            {
+                <li><a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Index"><i class="fa-solid fa-gear"></i> Painel administrativo</a></li>
+            }
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="dropdown-item">Sair</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+}
+else
+{
+    <a class="op-action" asp-area="" asp-controller="Account" asp-action="Login" aria-label="Entrar ou cadastrar">
+        <i class="fa-regular fa-user"></i>
+        <span class="op-action__label">Entrar</span>
+    </a>
+}

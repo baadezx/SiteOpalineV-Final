@@ -1,0 +1,109 @@
+@model ProdutoDetalheViewModel
+@{
+    var produto = Model.Produto;
+    ViewData["Title"] = produto.Nome;
+    var maximo = Math.Max(produto.QuantidadeMaxima, 1);
+    var retorno = Context.Request.Path.Value + Context.Request.QueryString.Value;
+}
+<div class="op-container op-page">
+    <nav class="op-breadcrumb" aria-label="Você está em">
+        <a asp-controller="Home" asp-action="Index">Início</a> /
+        <a asp-controller="Catalogo" asp-action="Index">Catálogo</a>
+        @if (produto.Categoria != null)
+        {
+            <text> / <a asp-controller="Catalogo" asp-action="Index" asp-route-categoria="@produto.CategoriaId">@produto.Categoria.Nome</a></text>
+        }
+    </nav>
+
+    <div class="op-product">
+        <div class="op-gallery">
+            <div class="op-gallery__main">
+                <partial name="_ProdutoImagem" model="(produto, false, false)" />
+                @if (!produto.Disponivel)
+                {
+                    <span class="op-badge op-badge--off">Esgotado</span>
+                }
+                else if (produto.TemPromocao)
+                {
+                    <span class="op-badge">-@produto.PercentualDesconto%</span>
+                }
+            </div>
+        </div>
+
+        <div class="op-product__info">
+            @if (produto.Categoria != null)
+            {
+                <p class="op-eyebrow">@produto.Categoria.Nome</p>
+            }
+            <h1>@produto.Nome</h1>
+            <div class="op-price op-price--lg">
+                @if (produto.TemPromocao)
+                {
+                    <span class="op-price__old">@produto.Preco.ToString("C")</span>
+                }
+                <span class="op-price__now">@produto.PrecoFinal.ToString("C")</span>
+            </div>
+
+            @if (!produto.Disponivel)
+            {
+                <p class="op-stock op-stock--off"><i class="fa-solid fa-circle-xmark"></i> Produto esgotado</p>
+            }
+            else if (produto.EstoqueBaixo)
+            {
+                <p class="op-stock op-stock--low"><i class="fa-solid fa-circle-exclamation"></i> Últimas @produto.Estoque unidade(s)</p>
+            }
+            else
+            {
+                <p class="op-stock op-stock--ok"><i class="fa-solid fa-circle-check"></i> Em estoque</p>
+            }
+
+            <p class="op-product__desc">@produto.Descricao</p>
+
+            <div class="op-buy">
+                @if (produto.Disponivel)
+                {
+                    <form asp-controller="Carrinho" asp-action="Adicionar" method="post">
+                        <input type="hidden" name="produtoId" value="@produto.Id" />
+                        <input type="hidden" name="returnUrl" value="@retorno" />
+                        <div class="op-qty" data-qty>
+                            <button type="button" data-qty-step="-1" aria-label="Diminuir quantidade">−</button>
+                            <input type="number" name="quantidade" value="1" min="1" max="@maximo" inputmode="numeric" aria-label="Quantidade" />
+                            <button type="button" data-qty-step="1" aria-label="Aumentar quantidade">+</button>
+                        </div>
+                        <button type="submit" class="op-btn"><i class="fa-solid fa-bag-shopping"></i> Adicionar à sacola</button>
+                    </form>
+                    @if (Model.QuantidadeNaSacola > 0)
+                    {
+                        <p class="op-note">Você já tem @Model.QuantidadeNaSacola na sacola. <a asp-controller="Carrinho" asp-action="Index">Ver sacola</a></p>
+                    }
+                }
+                else
+                {
+                    <button type="button" class="op-btn op-btn--block" disabled>Indisponível</button>
+                }
+            </div>
+
+            <ul class="op-info-list">
+                <li><i class="fa-solid fa-truck-fast"></i><span>Entrega estimada em até 7 dias após a compra.</span></li>
+                <li><i class="fa-solid fa-credit-card"></i><span>Pagamento por Pix, cartão de crédito ou débito.</span></li>
+                @if (produto.Categoria != null && !string.IsNullOrWhiteSpace(produto.Categoria.Descricao))
+                {
+                    <li><i class="fa-regular fa-bookmark"></i><span><strong>@produto.Categoria.Nome:</strong> @produto.Categoria.Descricao</span></li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    @if (Model.Relacionados.Count > 0)
+    {
+        <section class="op-section" style="padding-bottom:0" aria-labelledby="rel-titulo">
+            <div class="op-section__head"><div><p class="op-eyebrow">Combina com</p><h2 id="rel-titulo" class="op-title">Produtos relacionados</h2></div></div>
+            <div class="op-grid">
+                @foreach (var relacionado in Model.Relacionados)
+                {
+                    <partial name="_ProdutoCard" model="relacionado" />
+                }
+            </div>
+        </section>
+    }
+</div>

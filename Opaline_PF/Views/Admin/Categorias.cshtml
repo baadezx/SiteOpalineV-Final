@@ -1,0 +1,20 @@
+@model List<CategoriaDto>
+@{ ViewData["Title"] = "Categorias (admin)"; }
+<div class="op-container op-page">
+    <div class="op-page__head"><nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / Categorias</nav><h1>Categorias</h1></div>
+    @if (ViewData["ErroApi"] is string erro) { <div class="op-alert op-alert--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div> }
+    <p><a class="op-btn op-btn--sm" asp-action="CategoriaNova"><i class="fa-solid fa-plus"></i> Nova categoria</a></p>
+    <div class="op-tablewrap"><table class="op-table">
+        <thead><tr><th>Nome</th><th>Descrição</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr><td>@c.Nome</td><td>@c.Descricao</td>
+            <td class="op-table__actions">
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-action="CategoriaEditar" asp-route-id="@c.Id">Editar</a>
+                <form asp-action="CategoriaExcluir" asp-route-id="@c.Id" method="post" data-once onsubmit="return confirm('Excluir esta categoria?');"><button class="op-btn op-btn--ghost op-btn--sm" style="color:var(--op-err);border-color:var(--op-err)">Excluir</button></form>
+            </td></tr>
+        }
+        </tbody>
+    </table></div>
+</div>

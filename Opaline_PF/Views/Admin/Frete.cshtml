@@ -1,0 +1,25 @@
+@model List<FreteAdminDto>
+@{ ViewData["Title"] = "Opções de frete (admin)"; }
+<div class="op-container op-page">
+    <div class="op-page__head"><nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / Frete</nav><h1>Opções de frete</h1></div>
+    @if (ViewData["ErroApi"] is string erro) { <div class="op-alert op-alert--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div> }
+    <p class="op-note">Somente opções <strong>ativas</strong> aparecem no checkout. Mudanças não alteram pedidos já feitos. Não há cálculo por CEP/transportadora: cada opção tem valor e prazo fixos.</p>
+    <p><a class="op-btn op-btn--sm" asp-action="FreteNovo"><i class="fa-solid fa-plus"></i> Nova opção</a></p>
+    <div class="op-tablewrap"><table class="op-table">
+        <thead><tr><th>Nome</th><th>Código</th><th>Valor</th><th>Prazo</th><th>Situação</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var f in Model)
+        {
+            <tr><td>@f.Nome</td><td>@f.Codigo</td><td>@(f.Valor == 0 ? "Grátis" : f.Valor.ToString("C"))</td><td>@f.PrazoDias dia(s)</td><td>@(f.Ativo ? "Ativa" : "Inativa")</td>
+            <td class="op-table__actions">
+                <a class="op-btn op-btn--ghost op-btn--sm" asp-action="FreteEditar" asp-route-id="@f.Id">Editar</a>
+                <form asp-action="FreteExcluir" asp-route-id="@f.Id" method="post" data-once onsubmit="return confirm('Excluir esta opção?');"><button class="op-btn op-btn--ghost op-btn--sm" style="color:var(--op-err);border-color:var(--op-err)">Excluir</button></form>
+            </td></tr>
+        }
+        </tbody>
+    </table></div>
+    @if (Model.Count(f => f.Ativo) == 0)
+    {
+        <div class="op-alert op-alert--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>Nenhuma opção ativa: os clientes não conseguem finalizar pedidos.</span></div>
+    }
+</div>

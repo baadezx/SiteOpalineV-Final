@@ -1,0 +1,31 @@
+@model EnderecoForm
+@{
+    var editando = Model.Id.HasValue;
+    ViewData["Title"] = editando ? "Editar endereço" : "Novo endereço";
+    var retorno = ViewData["ReturnUrl"] as string;
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em"><a asp-controller="Conta" asp-action="Index">Minha conta</a> / <a asp-action="Enderecos">Endereços</a> / @ViewData["Title"]</nav>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+
+    <form class="op-box" method="post" asp-action="@(editando ? "EnderecoEditar" : "EnderecoNovo")" asp-route-id="@Model.Id" asp-route-returnUrl="@retorno" data-once novalidate>
+        <div asp-validation-summary="ModelOnly" class="op-alert op-alert--err" role="alert"></div>
+        <div class="op-form-grid">
+            <div class="op-field op-col-4"><label asp-for="Identificacao"></label><input asp-for="Identificacao" class="op-input" placeholder="Casa, Trabalho…" /><span asp-validation-for="Identificacao" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="Cep">CEP</label><input asp-for="Cep" class="op-input" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000" /><span asp-validation-for="Cep" class="op-field__err"></span></div>
+            <div class="op-field op-col-4"><label asp-for="Logradouro"></label><input asp-for="Logradouro" class="op-input" autocomplete="address-line1" /><span asp-validation-for="Logradouro" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="Numero"></label><input asp-for="Numero" class="op-input" /><span asp-validation-for="Numero" class="op-field__err"></span></div>
+            <div class="op-field op-col-3"><label asp-for="Complemento"></label><input asp-for="Complemento" class="op-input" /><span asp-validation-for="Complemento" class="op-field__err"></span></div>
+            <div class="op-field op-col-3"><label asp-for="Bairro"></label><input asp-for="Bairro" class="op-input" /><span asp-validation-for="Bairro" class="op-field__err"></span></div>
+            <div class="op-field op-col-4"><label asp-for="Cidade"></label><input asp-for="Cidade" class="op-input" autocomplete="address-level2" /><span asp-validation-for="Cidade" class="op-field__err"></span></div>
+            <div class="op-field op-col-2"><label asp-for="Estado">UF</label><input asp-for="Estado" class="op-input" maxlength="2" style="text-transform:uppercase" autocomplete="address-level1" /><span asp-validation-for="Estado" class="op-field__err"></span></div>
+        </div>
+        <div class="op-hero__cta" style="justify-content:flex-start">
+            <button type="submit" class="op-btn">Salvar endereço</button>
+            <a class="op-btn op-btn--ghost" href="@(!string.IsNullOrEmpty(retorno) && Url.IsLocalUrl(retorno) ? retorno : Url.Action("Enderecos", "Conta"))">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

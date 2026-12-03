@@ -1,0 +1,16 @@
+@model PedidoDto
+@{
+    ViewData["Title"] = "Pedido confirmado";
+}
+<div class="op-container op-container--narrow op-page">
+    <div class="op-empty" style="margin-bottom:1.5rem">
+        <i class="fa-solid fa-circle-check"></i>
+        <h1 style="font-size:1.9rem;margin:0 0 .5rem">Pedido registrado!</h1>
+        <p>Obrigada por comprar na Opaline. Você pode acompanhar tudo em “Meus pedidos”.</p>
+    </div>
+    <partial name="_PedidoResumo" model="Model" />
+    <div class="op-hero__cta" style="justify-content:flex-start">
+        <a class="op-btn" asp-controller="Conta" asp-action="Pedidos">Ver meus pedidos</a>
+        <a class="op-btn op-btn--ghost" asp-controller="Catalogo" asp-action="Index">Continuar comprando</a>
+    </div>
+</div>

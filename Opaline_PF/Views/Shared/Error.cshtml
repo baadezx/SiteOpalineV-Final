@@ -1,0 +1,16 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Algo deu errado";
+}
+<div class="op-container op-page">
+    <div class="op-empty">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h1>Algo deu errado</h1>
+        <p>Não foi possível concluir sua solicitação. Tente novamente em instantes.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p><small>Código da solicitação: <code>@Model.RequestId</code></small></p>
+        }
+        <a class="op-btn" asp-area="" asp-controller="Home" asp-action="Index">Voltar para a loja</a>
+    </div>
+</div>

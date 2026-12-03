@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Painel administrativo";
+    string N(string k) => ViewData[k]?.ToString() ?? "—";
+}
+<div class="op-container op-page">
+    <div class="op-page__head"><p class="op-eyebrow">Administração</p><h1>Painel da loja</h1></div>
+    <div class="op-account">
+        <a class="op-tile" asp-action="Produtos"><i class="fa-solid fa-bag-shopping"></i><h2>Produtos</h2><p>@N("Produtos") cadastrado(s). Criar, editar preço, promoção, imagem e estoque.</p></a>
+        <a class="op-tile" asp-action="Categorias"><i class="fa-solid fa-tags"></i><h2>Categorias</h2><p>@N("Categorias") cadastrada(s).</p></a>
+        <a class="op-tile" asp-action="Frete"><i class="fa-solid fa-truck-fast"></i><h2>Opções de frete</h2><p>@N("Frete") opção(ões): valor, prazo e ativação.</p></a>
+        <a class="op-tile" asp-action="Pedidos"><i class="fa-solid fa-box-open"></i><h2>Pedidos</h2><p>@N("Pedidos") pedido(s), @N("PedidosPendentes") aguardando envio.</p></a>
+    </div>
+</div>

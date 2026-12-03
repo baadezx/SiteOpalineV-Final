@@ -1,0 +1,28 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+<div class="op-auth">
+    <div class="op-auth__card">
+        <h1>Entrar</h1>
+        <p class="op-auth__sub">Acesse sua conta para finalizar compras e acompanhar pedidos.</p>
+
+        <form asp-controller="Account" asp-action="Login" method="post" data-once novalidate>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="op-alert op-alert--err" role="alert"></div>
+            <div class="op-field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="op-input" autocomplete="username" autofocus />
+                <span asp-validation-for="Email" class="op-field__err"></span>
+            </div>
+            <div class="op-field">
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" class="op-input" autocomplete="current-password" />
+                <span asp-validation-for="Senha" class="op-field__err"></span>
+            </div>
+            <button type="submit" class="op-btn op-btn--block">Entrar</button>
+        </form>
+        <p class="op-auth__foot">Ainda não tem conta? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Cadastre-se</a></p>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

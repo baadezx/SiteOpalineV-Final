@@ -1,0 +1,31 @@
+@model List<ProdutoDto>
+@{ ViewData["Title"] = "Produtos (admin)"; }
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb"><a asp-action="Index">Painel</a> / Produtos</nav>
+        <h1>Produtos</h1>
+    </div>
+    @if (ViewData["ErroApi"] is string erro) { <div class="op-alert op-alert--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>@erro</span></div> }
+    <p><a class="op-btn op-btn--sm" asp-action="ProdutoNovo"><i class="fa-solid fa-plus"></i> Novo produto</a></p>
+    <div class="op-tablewrap">
+    <table class="op-table">
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Promoção</th><th>Estoque</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nome</td>
+                <td>@(p.Categoria?.Nome ?? "—")</td>
+                <td>@p.Preco.ToString("C")</td>
+                <td>@(p.TemPromocao ? p.PrecoPromocional!.Value.ToString("C") : "—")</td>
+                <td>@(p.Estoque.HasValue ? p.Estoque.Value.ToString() : "ilimitado")</td>
+                <td class="op-table__actions">
+                    <a class="op-btn op-btn--ghost op-btn--sm" asp-action="ProdutoEditar" asp-route-id="@p.Id">Editar</a>
+                    <form asp-action="ProdutoExcluir" asp-route-id="@p.Id" method="post" data-once onsubmit="return confirm('Excluir este produto?');"><button class="op-btn op-btn--ghost op-btn--sm" style="color:var(--op-err);border-color:var(--op-err)">Excluir</button></form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+</div>

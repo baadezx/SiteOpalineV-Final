@@ -1,0 +1,40 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Criar conta";
+}
+<div class="op-auth">
+    <div class="op-auth__card">
+        <h1>Criar conta</h1>
+        <p class="op-auth__sub">Leva menos de um minuto.</p>
+
+        <form asp-controller="Account" asp-action="Register" method="post" data-once novalidate>
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="op-alert op-alert--err" role="alert"></div>
+            <div class="op-field">
+                <label asp-for="Nome">Nome</label>
+                <input asp-for="Nome" class="op-input" autocomplete="name" autofocus />
+                <span asp-validation-for="Nome" class="op-field__err"></span>
+            </div>
+            <div class="op-field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="op-input" autocomplete="username" />
+                <span asp-validation-for="Email" class="op-field__err"></span>
+            </div>
+            <div class="op-field">
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" class="op-input" autocomplete="new-password" />
+                <span asp-validation-for="Senha" class="op-field__err"></span>
+                <small class="op-note">Mínimo de 8 caracteres, com letra maiúscula, minúscula e número.</small>
+            </div>
+            <div class="op-field">
+                <label asp-for="ConfirmarSenha"></label>
+                <input asp-for="ConfirmarSenha" class="op-input" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmarSenha" class="op-field__err"></span>
+            </div>
+            <p class="op-note">Ao criar a conta você concorda com os <a asp-controller="Institucional" asp-action="Termos" target="_blank">Termos de Uso</a> e a <a asp-controller="Institucional" asp-action="Privacidade" target="_blank">Política de Privacidade</a>.</p>
+            <button type="submit" class="op-btn op-btn--block">Criar conta</button>
+        </form>
+        <p class="op-auth__foot">Já tem conta? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Entrar</a></p>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

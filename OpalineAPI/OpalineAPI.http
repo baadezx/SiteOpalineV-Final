@@ -1,0 +1,29 @@
+@host = https://localhost:7001
+
+### Cadastro
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "nome": "Maria", "email": "maria@exemplo.com", "senha": "Senha1234" }
+
+### Login (guarde accessToken e refreshToken da resposta)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "maria@exemplo.com", "senha": "Senha1234" }
+
+### Eu
+GET {{host}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Refresh (rotação)
+POST {{host}}/api/auth/refresh
+Content-Type: application/json
+
+{ "refreshToken": "{{refreshToken}}" }
+
+### Novidades
+GET {{host}}/api/Produto/novidades?quantidade=8
+
+### Opções de frete
+GET {{host}}/api/frete/opcoes

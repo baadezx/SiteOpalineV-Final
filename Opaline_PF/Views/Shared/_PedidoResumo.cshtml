@@ -1,0 +1,32 @@
+@model PedidoDto
+<section class="op-box" aria-label="Resumo do pedido">
+    <h2>Itens <span class="op-status @Model.StatusCss" style="margin-left:.5rem;font-family:var(--op-font-body)">@Model.StatusTexto</span></h2>
+    @foreach (var item in Model.Itens)
+    {
+        <div class="op-mini">
+            <span>@item.NomeProduto<small>@item.Quantidade × @item.PrecoUnitario.ToString("C")</small></span>
+            <span>@item.Subtotal.ToString("C")</span>
+        </div>
+    }
+    <div class="op-summary__row"><span>Subtotal</span><span>@Model.Subtotal.ToString("C")</span></div>
+    @if (Model.Desconto > 0)
+    {
+        <div class="op-summary__row"><span>Desconto</span><span>- @Model.Desconto.ToString("C")</span></div>
+    }
+    <div class="op-summary__row"><span>Frete (@Model.FreteNome)</span><span>@(Model.Frete == 0 ? "Grátis" : Model.Frete.ToString("C"))</span></div>
+    <div class="op-summary__row op-summary__row--total"><span>Total</span><span>@Model.ValorTotal.ToString("C")</span></div>
+</section>
+<section class="op-box" aria-label="Entrega e pagamento">
+    <h2>Entrega e pagamento</h2>
+    <dl class="op-dl">
+        <div><dt>Endereço</dt><dd>@Model.Endereco.Linha1<br />@Model.Endereco.Linha2</dd></div>
+        <div><dt>Método de entrega</dt><dd>@Model.FreteNome (@Model.FretePrazoDias dia(s))</dd></div>
+        <div><dt>@(Model.Status == "Entregue" && Model.DataEntregue.HasValue ? "Entregue em" : "Previsão de entrega")</dt><dd>@((Model.Status == "Entregue" && Model.DataEntregue.HasValue ? Model.DataEntregue.Value : Model.DataEntregaPrevista).ToString("dd/MM/yyyy"))</dd></div>
+        <div><dt>Pagamento</dt><dd>@Model.MetodoPagamento</dd></div>
+        <div><dt>Data do pedido</dt><dd>@Model.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd></div>
+        @if (Model.DataCancelamento.HasValue)
+        {
+            <div><dt>Cancelado em</dt><dd>@Model.DataCancelamento.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd></div>
+        }
+    </dl>
+</section>

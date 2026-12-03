@@ -1,0 +1,101 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Finalizar compra";
+    var retorno = Url.Action("Index", "Checkout");
+}
+<div class="op-container op-page">
+    <div class="op-page__head">
+        <nav class="op-breadcrumb" aria-label="Você está em">
+            <a asp-controller="Home" asp-action="Index">Início</a> / <a asp-controller="Carrinho" asp-action="Index">Sacola</a> / Checkout
+        </nav>
+        <h1>Finalizar compra</h1>
+    </div>
+
+    @if (Model.Erro != null)
+    {
+        <div class="op-alert op-alert--err" role="alert"><i class="fa-solid fa-circle-exclamation"></i><span>@Model.Erro</span></div>
+    }
+
+    <form class="op-cart" asp-controller="Checkout" asp-action="Finalizar" method="post" data-once data-checkout data-subtotal="@Model.Carrinho.Total.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+        <div>
+            <section class="op-box" aria-labelledby="comprador-titulo">
+                <h2 id="comprador-titulo"><span class="op-step">1</span> Comprador</h2>
+                <div class="op-field">
+                    <label for="email">E-mail da conta</label>
+                    <input id="email" class="op-input" type="email" value="@Model.Email" readonly />
+                </div>
+            </section>
+
+            <section class="op-box" aria-labelledby="entrega-titulo">
+                <h2 id="entrega-titulo"><span class="op-step">2</span> Endereço de entrega</h2>
+                @if (Model.Enderecos.Count == 0)
+                {
+                    <p>Você ainda não tem endereço cadastrado.</p>
+                    <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Conta" asp-action="EnderecoNovo" asp-route-returnUrl="@retorno"><i class="fa-solid fa-plus"></i> Cadastrar endereço</a>
+                }
+                else
+                {
+                    @foreach (var e in Model.Enderecos)
+                    {
+                        <label class="op-addr @(Model.EnderecoId == e.Id ? "op-addr--sel" : "")">
+                            <input type="radio" name="enderecoId" value="@e.Id" checked="@(Model.EnderecoId == e.Id)" required />
+                            <span>
+                                <h3>@e.Identificacao</h3>
+                                <p>@e.Linha1</p>
+                                <p>@e.Linha2</p>
+                            </span>
+                        </label>
+                    }
+                    <a class="op-btn op-btn--ghost op-btn--sm" asp-controller="Conta" asp-action="EnderecoNovo" asp-route-returnUrl="@retorno"><i class="fa-solid fa-plus"></i> Novo endereço</a>
+                }
+            </section>
+
+            <section class="op-box" aria-labelledby="frete-titulo">
+                <h2 id="frete-titulo"><span class="op-step">3</span> Entrega</h2>
+                <div class="op-radios" role="radiogroup" aria-labelledby="frete-titulo">
+                    @foreach (var f in Model.FreteOpcoes)
+                    {
+                        <label class="op-radio">
+                            <input type="radio" name="freteCodigo" value="@f.Codigo" data-valor="@f.Valor.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-prazo="@f.PrazoDias" checked="@(Model.FreteCodigo == f.Codigo)" required />
+                            <span>@f.Nome — @(f.Valor == 0 ? "Grátis" : f.Valor.ToString("C")) · até @f.PrazoDias dia(s)</span>
+                        </label>
+                    }
+                </div>
+                <p class="op-note">Opções, valores e prazos vêm das regras de frete da loja e são confirmados pelo servidor ao criar o pedido. Não há cálculo por transportadora.</p>
+            </section>
+
+            <section class="op-box" aria-labelledby="pagamento-titulo">
+                <h2 id="pagamento-titulo"><span class="op-step">4</span> Pagamento</h2>
+                <div class="op-radios" role="radiogroup" aria-labelledby="pagamento-titulo">
+                    @foreach (var metodo in CheckoutViewModel.Metodos)
+                    {
+                        <label class="op-radio">
+                            <input type="radio" name="metodoPagamento" value="@metodo" checked="@(Model.MetodoPagamento == metodo)" required />
+                            <span>@metodo</span>
+                        </label>
+                    }
+                </div>
+                <p class="op-note">A loja ainda não processa pagamentos online: a forma escolhida fica registrada no seu pedido.</p>
+            </section>
+        </div>
+
+        <aside class="op-summary" aria-labelledby="resumo-titulo">
+            <h2 id="resumo-titulo">Resumo do pedido</h2>
+            @foreach (var item in Model.Carrinho.Itens)
+            {
+                <div class="op-mini">
+                    <span>@item.Produto.Nome<small>@item.Quantidade × @item.Produto.PrecoFinal.ToString("C")</small></span>
+                    <span>@item.Subtotal.ToString("C")</span>
+                </div>
+            }
+            <div class="op-summary__row"><span>Subtotal</span><span>@Model.Carrinho.Total.ToString("C")</span></div>
+            <div class="op-summary__row"><span>Frete</span><span data-resumo-frete>@(Model.FreteSelecionado == null ? "Escolha a entrega" : (Model.FreteSelecionado.Valor == 0 ? "Grátis" : Model.FreteSelecionado.Valor.ToString("C")))</span></div>
+            <div class="op-summary__row"><span>Prazo</span><span data-resumo-prazo>@(Model.FreteSelecionado == null ? "—" : $"até {Model.FreteSelecionado.PrazoDias} dia(s)")</span></div>
+            <div class="op-summary__row op-summary__row--total"><span>Total</span><span data-resumo-total>@Model.TotalComFrete.ToString("C")</span></div>
+            <div class="op-summary__actions">
+                <button type="submit" class="op-btn op-btn--block" disabled="@(Model.Enderecos.Count == 0 || Model.FreteOpcoes.Count == 0)">Confirmar pedido</button>
+                <a class="op-btn op-btn--ghost op-btn--block" asp-controller="Carrinho" asp-action="Index">Voltar à sacola</a>
+            </div>
+        </aside>
+    </form>
+</div>
